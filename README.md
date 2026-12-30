@@ -7,7 +7,10 @@ I will aim to create a credit card fraud detection system that is adaptive by id
 Credit card fraud happens daily, and poses a significant threat to both the consumer and the bank. Detecting these instances is challenging, as new techniques may appear, making it harder to combat this issue. This project aims to address this issue through supervised machine learning, anomaly detection, statistical drift monitoring, and simulated adaptive retraining
 
 ### Project status
-Currently I am undergoing data collection
+Data acquisition and preparation completed.
+
+The next stage focuses on chronological experimental
+design, exploratory data analysis and feature engineering.
 
 ### Dataset
 The primary dataset selected for this project is the simulated credit card transaction dataset developed for the Fraud Detection Handbook.
@@ -15,6 +18,16 @@ The primary dataset selected for this project is the simulated credit card trans
 Source: https://github.com/Fraud-Detection-Handbook/simulated-data-raw
 
 The synthetic nature of the dataset provides opportunities for controlled experimentation with changing fraud patterns. Findings will be interpreted within the limitations of the simulation.
+
+## Data Preparation
+
+- Acquired and validated 183 daily transaction files.
+- Consolidated 1,754,155 transactions into a single dataset.
+- Conducted structural and transaction-level data quality audits.
+- Reduced estimated DataFrame memory consumption by 82.61%.
+- Reduced dataset representation size by 64.75% using Parquet.
+- Preserved all original transactions and variables.
+- Verified the saved dataset through strict round-trip validation.
 
 ### Technologies/Libraries
 - Python
