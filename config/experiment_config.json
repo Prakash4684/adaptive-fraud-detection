@@ -1,0 +1,72 @@
+{
+    "configuration_version": "0.1.0",
+    "configuration_status": "provisional",
+    "random_seed": 42,
+    "dataset": {
+        "filename": "transactions_clean.parquet",
+        "expected_transactions": 1754155,
+        "target": "TX_FRAUD",
+        "timestamp": "TX_DATETIME",
+        "transaction_id": "TRANSACTION_ID"
+    },
+    "chronological_partitions": {
+        "train_start": "2018-04-01T00:00:00",
+        "validation_start": "2018-07-01T00:00:00",
+        "test_start": "2018-08-01T00:00:00",
+        "test_end": "2018-10-01T00:00:00"
+    },
+    "label_availability": {
+        "delay_days": 7
+    },
+    "evaluation": {
+        "primary_metric": "average_precision",
+        "daily_investigation_capacity": 100
+    },
+    "retraining": {
+        "periodic_interval_days": 14,
+        "cooldown_days": 7,
+        "training_window_days": 60,
+        "candidate_validation_days": 7
+    },
+    "monitoring": {
+        "interval_days": 1,
+        "performance_window_days": 14,
+        "drift_window_days": 7,
+        "reference_window_days": 30,
+        "psi": {
+            "n_bins": 10,
+            "warning_threshold": 0.1,
+            "drift_threshold": 0.25,
+            "epsilon": 1e-06
+        },
+        "ks": {
+            "alpha": 0.05,
+            "statistic_threshold": 0.1
+        },
+        "performance": {
+            "ap_drop_threshold": 0.1,
+            "min_fraud_cases": 30
+        },
+        "min_consecutive_drift_alerts": 3
+    },
+    "candidate_acceptance": {
+        "min_ap_improvement": 0.01,
+        "max_recall_drop": 0.02,
+        "max_precision_at_k_drop": 0.02,
+        "min_validation_fraud_cases": 30
+    },
+    "controlled_drift": {
+        "primary_start": "2018-08-15T00:00:00",
+        "gradual_duration_days": 14,
+        "alternative_starts": [
+            "2018-08-08T00:00:00",
+            "2018-08-22T00:00:00"
+        ],
+        "scenarios": [
+            "abrupt_covariate",
+            "gradual_covariate",
+            "fraud_prevalence",
+            "concept_drift"
+        ]
+    }
+}
